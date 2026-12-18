@@ -1,0 +1,10 @@
+bind_address = "0.0.0.0:25565"
+motd = "The 888v1 Computer, Running in MCHPRS"
+chat_format = "<{username}> {message}"
+max_players = 8
+view_distance = 16
+whitelist = false
+schemati = false
+block_in_hitbox = true
+auto_redpiler = false
+autosave_interval_seconds = 0
