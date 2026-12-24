@@ -7,8 +7,6 @@ An 8-bit computer created entirely in vanilla Minecraft with redstone.
 - 8-bit **Program Counter**
 - **16x16** pixel display + 8-bit binary display.
 
-*This repo is not fully completed yet.*
-
 ## Photo of Computer
 
 ![Photo of Computer](img/computer_back.png)
@@ -50,6 +48,8 @@ Because it is an 8 bit computer, values can either be thought of as unsigned (0 
 [Arithmatic Control](#assembly---arithmatic-control-alu)
 
 [Display Control](#assembly---display-control)
+
+[Compilation and Interpretation](#assembly---compilation-and-interpretation)
 
 There are a few example programs to be found in the `/src/` folder of the repo.
 
@@ -162,3 +162,11 @@ speedup 10
 `setpy loc` (1110-xxxxxxxx) -> Sets the Y value of the draw pixel to the value of the memory location **loc** (only reads the first 4 bits).
 
 `draw loc` (1111-xxxxxxxx) -> Draws a pixel at the current GPU X and Y values. If the value at the memory location **loc** is `val % 2 == 0` then the pixel will be cleared, and if the value `val % 2 == 1` then the pixel will be drawn.
+
+### Assembly - Compilation/Interpretation
+
+The language is compiled using the *mcasm/assembler.py* script. The script will ask for an input file name, as well as an output file name, and will then compile the .mcasm file into a .mcexe file.
+
+The .mcexe file can be imported into the minecraft world using the *mcasm/worldbuilder.py* script. The script will ask for an input file name, and will then create a worldedit schematic file in the *mchprs/schems* folder with the name *program.schem*. This schematic can be copied into the computer by sitting in the small box above the program ROM (the pink section), and the running the `//schem load program.schem` and `//paste -a` commands.
+
+The *mcasm/interpreter.py* script runs .mcasm program on a virtual version of the minecraft computer for testing. The script will ask for an input file name, and will then run the script with a small virtual display in the console.
